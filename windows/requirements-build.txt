@@ -1,0 +1,4 @@
+# Build tools for the Microsoft Store package. App dependencies: ../requirements.txt
+-r ../requirements.txt
+pyinstaller>=6.11
+pillow

@@ -63,3 +63,7 @@ play-upload/*
 !play-upload/README.md
 !play-upload/FINAL_PROMPT.md
 !play-upload/declarations.md
+
+# Microsoft Store build output and its Python environment
+windows/.venv/
+windows/out/
