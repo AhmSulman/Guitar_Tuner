@@ -2,7 +2,15 @@
 
 Max **500 characters per language**. Play Console asks for this on every release.
 
-## For the closed test — v1.0.4
+## For the closed test or production — v1.0.5
+
+```
+New tuning: Drop C# (C# G# C# F# A# D#), for 13 tunings in total.
+
+Fixed: the gauge could show a green In Tune for a note that wasn't near any string in your tuning. It now shows just the note, and only says In Tune when a string really is.
+```
+
+## Closed test — v1.0.4 (shipped)
 
 ```
 Tuning is now more accurate on the higher strings.
@@ -42,7 +50,7 @@ email if anything breaks.
 ```
 First public release.
 
-A precision guitar tuner with 12 tunings, including Drop D, Drop C, DADGAD and the open
+A precision guitar tuner with 13 tunings, including Drop D, Drop C, DADGAD and the open
 tunings. Works entirely offline — no account, no ads, no tracking, and no internet
 permission at all.
 ```

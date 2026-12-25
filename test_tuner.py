@@ -13,7 +13,7 @@ import numpy as np
 
 from pitch import MIN_FREQ, detect_pitch, freq_to_note
 from tunings import (MAX_STRING_CENTS, TUNINGS, cents_between,
-                     find_closest_string, get_string_notes, note_to_freq,
+                     find_closest_string, gauge_verdict, get_string_notes, note_to_freq,
                      tuning_prefers_flats)
 
 SR = 44100
@@ -163,6 +163,20 @@ class TestPitchDetection(unittest.TestCase):
                         worst = (err, f'{note} {detune:+.0f}c seed {seed}')
         self.assertLess(worst[0], 1.0,
                         f'worst error {worst[0]:.2f} cents at {worst[1]}')
+
+
+class TestGaugeVerdict(unittest.TestCase):
+    def test_no_verdict_when_not_near_a_string(self):
+        """A stray 617 Hz in Drop C# was shown as a green IN TUNE."""
+        idx, _, _ = find_closest_string(617.5, 'Drop C#')
+        self.assertEqual(idx, -1)
+        self.assertEqual(gauge_verdict(0.0, near_string=False), '')
+
+    def test_in_tune_window_is_three_cents(self):
+        self.assertEqual(gauge_verdict(0.0, near_string=True), 'IN TUNE')
+        self.assertEqual(gauge_verdict(-2.9, near_string=True), 'IN TUNE')
+        self.assertEqual(gauge_verdict(3.0, near_string=True), '+3.0¢')
+        self.assertEqual(gauge_verdict(-12.34, near_string=True), '-12.3¢')
 
 
 class TestDropCSharp(unittest.TestCase):

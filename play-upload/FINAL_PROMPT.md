@@ -21,7 +21,7 @@ internal testing, then to the closed test.
 | | |
 |---|---|
 | Bundle | `play-upload/build/guitartuner-<VERSION>-arm64-v8a-release.aab` (signed) |
-| Version name / code | **<VERSION> / <CODE>**. It must be higher than every previous code (latest released: 10003) |
+| Version name / code | **<VERSION> / <CODE>**. It must be higher than every previous code (latest released: 10004) |
 | Permission | `android.permission.RECORD_AUDIO` only |
 | Upload key SHA-1 | `37:83:10:AF:58:C0:12:4F:77:50:D7:BE:FA:2C:4E:88:AF:0E:85:80` |
 | Expected review warnings | only "no deobfuscation file" and "no native debug symbols", both harmless. **Any error = STOP** |

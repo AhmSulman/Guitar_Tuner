@@ -406,6 +406,7 @@ class RootLayout(StyledBox):
             self.gauge.confidence  = 0.0
             self.gauge.note_name   = '--'
             self.gauge.frequency   = ''
+            self.gauge.near_string = True
             self._deselect_all()
             return
 
@@ -424,6 +425,7 @@ class RootLayout(StyledBox):
 
         self.gauge.frequency  = f'{freq:.2f} Hz'
         self.gauge.confidence = conf
+        self.gauge.near_string = str_idx >= 0
 
         if str_idx < 0:
             # Not near any string of this tuning. Say so, rather than snapping to

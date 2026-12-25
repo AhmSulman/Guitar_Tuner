@@ -40,11 +40,11 @@ tester emails, the keystore or passwords here.
 
 ## Next release: the checklist
 
-1. **Bump both** in `buildozer.spec`: `version = 1.0.4` **and** `android.numeric_version = 10004`
+1. **Bump both** in `buildozer.spec`: `version = 1.0.5` **and** `android.numeric_version = 10005`
    (`major*10000 + minor*100 + patch`). CI fails a versionCode above 1,000,000, and Play rejects a reused one.
 2. Update the notes in `store/release-notes.md` (≤500 chars).
 3. PR → green CI (16 KB, permissions, versionCode checks) → merge.
-4. Tag `v1.0.4` on main and push it. The `release` job builds the **signed** AAB and re-runs every check on it.
+4. Tag `v1.0.5` on main and push it. The `release` job builds the **signed** AAB and re-runs every check on it.
 5. Download `GuitarTuner-AAB-signed` → `python store/stage_play_upload.py --aab <file>` → verify:
    - `bundletool dump manifest`: versionCode, versionName, targetSdk, `RECORD_AUDIO` only
    - `keytool -printcert -jarfile`: SHA-1 `37:83:10:AF:…:85:80` (the registered upload key)

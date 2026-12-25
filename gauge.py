@@ -5,7 +5,9 @@ from kivy.graphics import Color, Line, Ellipse, Rectangle, RoundedRectangle
 from kivy.core.text import Label as CoreLabel
 from kivy.clock import Clock
 from kivy.metrics import dp, sp
-from kivy.properties import NumericProperty, StringProperty
+from kivy.properties import BooleanProperty, NumericProperty, StringProperty
+
+from tunings import gauge_verdict
 
 # ── Palette ──────────────────────────────────────────────────────────────
 C_RED     = (0.92, 0.18, 0.18, 1.0)
@@ -65,6 +67,7 @@ class TunerGauge(Widget):
     note_name   = StringProperty('--')
     frequency   = StringProperty('')
     confidence  = NumericProperty(0.0)
+    near_string = BooleanProperty(True)     # False: no string to measure cents against
 
     # Internal animated angle (smoothly tracks target)
     _angle = NumericProperty(90.0)
@@ -75,7 +78,8 @@ class TunerGauge(Widget):
         Clock.schedule_interval(self._step, 1 / 30)
         self.bind(size=self._redraw, pos=self._redraw,
                   note_name=self._redraw, frequency=self._redraw,
-                  confidence=self._redraw)
+                  confidence=self._redraw, near_string=self._redraw,
+                  cents=self._redraw)
 
     # ── Kivy property observers ──────────────────────────────────────────
 
@@ -155,11 +159,12 @@ class TunerGauge(Widget):
             else:         nc = C_RED
             alpha = max(0.2, self.confidence)
 
-            Color(0, 0, 0, 0.38)
-            Line(points=[cx + dp(1), cy - dp(1), nx + dp(1), ny - dp(1)],
-                 width=dp(2.8))
-            Color(*nc[:3], alpha)
-            Line(points=[cx, cy, nx, ny], width=dp(2.8))
+            if self.near_string:
+                Color(0, 0, 0, 0.38)
+                Line(points=[cx + dp(1), cy - dp(1), nx + dp(1), ny - dp(1)],
+                     width=dp(2.8))
+                Color(*nc[:3], alpha)
+                Line(points=[cx, cy, nx, ny], width=dp(2.8))
 
             # ── Pivot circle ──────────────────────────────────────────
             pr = max(dp(5), r * 0.065)
@@ -185,15 +190,12 @@ class TunerGauge(Widget):
                 self._text(self.frequency, cx, icy + dp(1),
                            sp(11), C_GRAY)
                 c = self.cents
-                if abs(c) < 3:
-                    ct_color, ct_txt = C_GREEN, 'IN TUNE'
-                else:
-                    ct_color = (C_YELLOW if abs(c) < 10
-                                else C_ORANGE if abs(c) < 25 else C_RED)
-                    sign = '+' if c > 0 else ''
-                    ct_txt = f'{sign}{c:.1f}¢'
-                self._text(ct_txt, cx, icy - dp(16),
-                           sp(13), ct_color, bold=True)
+                ct_color = (C_GREEN if abs(c) < 3 else C_YELLOW if abs(c) < 10
+                            else C_ORANGE if abs(c) < 25 else C_RED)
+                ct_txt = gauge_verdict(c, self.near_string)
+                if ct_txt:
+                    self._text(ct_txt, cx, icy - dp(16),
+                               sp(13), ct_color, bold=True)
             else:
                 self._text('Pluck a string', cx, icy, sp(13), C_GRAY)
 
