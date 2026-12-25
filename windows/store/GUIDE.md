@@ -26,7 +26,7 @@ You do the steps marked **You**. Nothing is submitted until you press the final 
 | The name you reserved | `displayName` |
 
 3. Build: `powershell -ExecutionPolicy Bypass -File windows\build.ps1`
-4. The file to upload is `windows\out\GuitarTuner_1.0.4.0_x64.msix`. The build must finish **without**
+4. The file to upload is `windows\out\GuitarTuner_1.0.5.0_x64.msix`. The build must finish **without**
    the placeholder warning. Never upload the file with `LOCAL-TEST` in its name.
 
 ## 4. Publish the privacy wording (after Google's review clears)
