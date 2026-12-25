@@ -33,7 +33,7 @@ What it does to each capture:
 ## What to shoot
 
 1. Gauge mid-tune with real needle deflection. A centred needle looks like a mockup
-2. Tuning spinner open, showing the list of 12
+2. Tuning spinner open, showing the list of 13
 3. String row in an alt tuning. Drop C reads well
 4. In-tune green state
 
@@ -47,7 +47,7 @@ What it does to each capture:
 | `02-flat.png` | C2 at -30.9c, red needle swung left |
 | `03-sharp.png` | C2 at +20.9c, orange needle swung right |
 | `04-nearly-there.png` | C3 at +9.1c, yellow, closing in |
-| `05-twelve-tunings.png` | Spinner open, all 12 tunings |
+| `05-thirteen-tunings.png` | Spinner open, all 13 tunings (1.0.5) |
 
 All are **1215×2160, exactly 9:16**, RGB with no alpha. These are the exact files on the Play listing.
 
