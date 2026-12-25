@@ -1,20 +1,23 @@
 # Play Store listing copy — Guitar Tuner
 
+> The text below matches **1.0.5** (13 tunings). Change the live listing only when 1.0.5 is released:
+> 1.0.4 has 12.
+
 ## Short description (80 char max)
 
 ```
-Precision guitar tuner. 12 tunings, works offline, no ads, no tracking.
+Precision guitar tuner. 13 tunings, works offline, no ads, no tracking.
 ```
 70 characters.
 
 ### Alternatives
 ```
-Accurate offline guitar tuner with 12 tunings. No ads, no account, no tracking.
+Accurate offline guitar tuner with 13 tunings. No ads, no account, no tracking.
 ```
 78 characters.
 
 ```
-Tune your guitar fast. 12 tunings, fully offline, zero ads.
+Tune your guitar fast. 13 tunings, fully offline, zero ads.
 ```
 58 characters.
 
@@ -31,11 +34,12 @@ WHY IT'S DIFFERENT
 
 Most free tuners want an account, show you ads, or quietly send your usage somewhere. This one does none of that. It has no internet permission at all, which means Android itself prevents it from transmitting anything. Your playing never leaves your phone — it is never recorded, never saved, and never uploaded.
 
-12 TUNINGS, ALL FREE
+13 TUNINGS, ALL FREE
 
 • Standard — E A D G B E
 • Drop D — D A D G B E
 • Double Drop D — D A D G B D
+• Drop C# — C# G# C# F# A# D#
 • Drop C — C G C F A D
 • DADGAD — D A D G A D
 • Open G — D G D G B D
