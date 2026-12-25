@@ -2,7 +2,7 @@
 
 Precision multiplatform guitar tuner — **Windows** and **Android**.
 
-Built with Kivy (Python), YIN pitch detection, 12 tunings, real-time mic display, animated semi-circular gauge.
+Built with Kivy (Python), YIN pitch detection, 13 tunings, real-time mic display, animated semi-circular gauge.
 
 ---
 
@@ -137,7 +137,7 @@ keytool -genkey -v -keystore my-release-key.jks \
 | `main.py` | App entry point, UI layout, `MicStatusWidget` |
 | `gauge.py` | Semi-circular animated needle gauge |
 | `pitch.py` | YIN pitch detection (FFT-accelerated) |
-| `tunings.py` | 12 tunings, note↔frequency conversion |
+| `tunings.py` | 13 tunings, note↔frequency conversion |
 | `audio_input.py` | PyAudio wrapper, Bluetooth avoidance |
 | `buildozer.spec` | Android APK build config |
 

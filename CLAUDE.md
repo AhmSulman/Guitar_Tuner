@@ -6,7 +6,7 @@ A precision multiplatform guitar tuner built with **Kivy** (Python), targeting:
 - **Windows** — run directly with `python main.py`
 - **Android Pixel 10** — built via GitHub Actions CI → Buildozer → `.apk`
 
-Features: YIN pitch detection, 12 guitar tunings, real-time mic signal bar,
+Features: YIN pitch detection, 13 guitar tunings, real-time mic signal bar,
 semi-circular gauge with animated needle, median-filtered pitch smoothing, string selector.
 
 ---
@@ -18,7 +18,7 @@ semi-circular gauge with animated needle, median-filtered pitch smoothing, strin
 | `main.py` | `GuitarTunerApp` + `RootLayout` — all UI, permission handling, audio pipeline |
 | `gauge.py` | `TunerGauge` — custom Kivy canvas widget with animated needle |
 | `pitch.py` | `detect_pitch()` — YIN + FFT autocorrelation; `freq_to_note()` |
-| `tunings.py` | `TUNINGS` dict (12 tunings), `find_closest_string()`, `note_to_freq()` |
+| `tunings.py` | `TUNINGS` dict (13 tunings), `find_closest_string()`, `note_to_freq()` |
 | `audio_input.py` | `AudioInput` factory — `_SounddeviceInput` (Windows) / `_AndroidAudioInput` (Android) |
 | `settings.py` | Plain-JSON cache at `tuner_cache.json` — last tuning, locked string, launch count |
 | `test_tuner.py` | Regression tests — `python -m unittest test_tuner` (stdlib only, no pytest) |
