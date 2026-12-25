@@ -29,6 +29,7 @@ TUNINGS: dict[str, list[str]] = {
     'Open A':        ['E2', 'A2', 'E3', 'A3', 'C#4', 'E4'],
     'Open C':        ['C2', 'G2', 'C3', 'G3', 'C4', 'E4'],
     'DADGAD':        ['D2', 'A2', 'D3', 'G3', 'A3', 'D4'],
+    'Drop C#':       ['C#2', 'G#2', 'C#3', 'F#3', 'A#3', 'D#4'],
     'Drop C':        ['C2', 'G2', 'C3', 'F3', 'A3', 'D4'],
     'Half Step Down':['Eb2','Ab2','Db3','Gb3','Bb3','Eb4'],
     'Full Step Down':['D2', 'G2', 'C3', 'F3', 'A3', 'D4'],

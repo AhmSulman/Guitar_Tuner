@@ -165,6 +165,14 @@ class TestPitchDetection(unittest.TestCase):
                         f'worst error {worst[0]:.2f} cents at {worst[1]}')
 
 
+class TestDropCSharp(unittest.TestCase):
+    def test_strings_are_drop_d_down_a_semitone(self):
+        self.assertEqual(TUNINGS['Drop C#'], ['C#2', 'G#2', 'C#3', 'F#3', 'A#3', 'D#4'])
+        for low, high in zip(TUNINGS['Drop C#'], TUNINGS['Drop D']):
+            self.assertAlmostEqual(cents_between(note_to_freq(low), note_to_freq(high)),
+                                   -100, places=6)
+
+
 class TestCache(unittest.TestCase):
     """The JSON cache in the project root — must never raise, ever."""
 
