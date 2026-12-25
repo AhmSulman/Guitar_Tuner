@@ -2,6 +2,19 @@
 Guitar Tuner — Kivy multiplatform (Android / Windows)
 Detects pitch via microphone, displays note, frequency, and cents offset.
 """
+import os
+import sys
+
+IS_WINDOWS = sys.platform == 'win32'
+if IS_WINDOWS:
+    # Must run before anything imports kivy.core.window.
+    from kivy.config import Config
+    Config.set('graphics', 'width', 420)
+    Config.set('graphics', 'height', 680)       # fits a 768-pixel-high laptop
+    Config.set('graphics', 'minimum_width', 360)
+    Config.set('graphics', 'minimum_height', 560)
+    Config.set('input', 'mouse', 'mouse,multitouch_on_demand')  # no right-click dots
+
 from kivy.app import App
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.gridlayout import GridLayout
@@ -475,6 +488,10 @@ class GuitarTunerApp(App):
 
     def build(self):
         Window.clearcolor = BG_APP
+        if IS_WINDOWS:
+            self.icon = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     'icon.png')
+            self.open_settings = lambda *_: False   # F1 opens Kivy's developer panel
 
         # Restore before the UI is built so the string row and spinner come up
         # on the saved tuning rather than flashing Standard first.
