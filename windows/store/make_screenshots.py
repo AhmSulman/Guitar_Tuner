@@ -72,7 +72,10 @@ def run(app, queue):
         # Read the frame before it is presented; its contents are undefined afterwards.
         Window.unbind(on_flip=capture)
         path = Window.screenshot(name=os.path.join(tempfile.mkdtemp(), 'shot.png'))
-        Image.open(path).convert('RGB').save(os.path.join(HERE, 'screenshots', name))
+        image = Image.open(path).convert('RGB')
+        if image.size != (1920, 1080):
+            raise SystemExit(f'{name}: captured {image.size}, expected 1920x1080; not saved')
+        image.save(os.path.join(HERE, 'screenshots', name))
         print(name, root.gauge.note_name, round(root.gauge.cents, 1), root.status_lbl.text.encode('ascii', 'replace'))
         root.spinner.is_open = False
         Clock.schedule_once(lambda _dt: run(app, queue[1:]), 0.5)
