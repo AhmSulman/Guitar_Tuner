@@ -1,8 +1,9 @@
-"""Simple JSON cache next to main.py — app cycle count and the last tuning set.
+"""Simple JSON cache — app cycle count and the last tuning set.
 
-Nothing sensitive is stored, so this sits in the project root rather than a
-platform data dir. Treat it as a cache, not a store of record: p4a re-extracts
-the app directory on update, so it can legitimately vanish.
+On Windows it lives in %LOCALAPPDATA%\\GuitarTuner, because a Microsoft Store
+install is read-only. Everywhere else it sits next to main.py. Treat it as a
+cache, not a store of record: p4a re-extracts the app directory on update, so it
+can legitimately vanish.
 
 Every operation is total — a missing, corrupt, or read-only file falls back to
 defaults rather than stopping the app from starting.
@@ -11,10 +12,19 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from datetime import datetime, timezone
 
-CACHE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                          'tuner_cache.json')
+
+def _default_cache_path(platform: str, env) -> str:
+    if platform == 'win32' and env.get('LOCALAPPDATA'):
+        folder = os.path.join(env['LOCALAPPDATA'], 'GuitarTuner')
+    else:
+        folder = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(folder, 'tuner_cache.json')
+
+
+CACHE_PATH = _default_cache_path(sys.platform, os.environ)
 
 DEFAULTS: dict = {
     'tuning': 'Standard',
@@ -48,6 +58,9 @@ def save(**kw) -> dict:
     data = load()
     data.update({k: v for k, v in kw.items() if k in DEFAULTS})
     try:
+        folder = os.path.dirname(CACHE_PATH)
+        if not os.path.isdir(folder):
+            os.mkdir(folder)        # first run on Windows
         with open(CACHE_PATH, 'w', encoding='utf-8') as fh:
             json.dump(data, fh, indent=2)
     except Exception:

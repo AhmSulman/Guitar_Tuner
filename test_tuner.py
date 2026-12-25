@@ -240,5 +240,39 @@ class TestCache(unittest.TestCase):
         self.assertEqual(self.settings.bump_launch()['launches'], 1)
 
 
+class TestCacheLocation(unittest.TestCase):
+    """Store installs are read-only, so Windows must not write beside the code."""
+
+    def setUp(self):
+        import settings
+        self.settings = settings
+        self.beside_code = os.path.join(
+            os.path.dirname(os.path.abspath(settings.__file__)), 'tuner_cache.json')
+
+    def test_windows_uses_local_app_data(self):
+        got = self.settings._default_cache_path('win32', {'LOCALAPPDATA': 'X'})
+        self.assertEqual(got, os.path.join('X', 'GuitarTuner', 'tuner_cache.json'))
+
+    def test_other_platforms_stay_beside_the_code(self):
+        for platform in ('linux', 'android', 'darwin'):
+            got = self.settings._default_cache_path(platform, {'LOCALAPPDATA': 'X'})
+            self.assertEqual(got, self.beside_code)
+
+    def test_windows_without_local_app_data_falls_back(self):
+        self.assertEqual(self.settings._default_cache_path('win32', {}), self.beside_code)
+
+    def test_first_save_creates_the_app_folder(self):
+        base = tempfile.mkdtemp()
+        real = self.settings.CACHE_PATH
+        try:
+            self.settings.CACHE_PATH = self.settings._default_cache_path(
+                'win32', {'LOCALAPPDATA': base})
+            self.settings.save(tuning='Drop C')
+            self.assertEqual(self.settings.load()['tuning'], 'Drop C')
+        finally:
+            self.settings.CACHE_PATH = real
+            shutil.rmtree(base, ignore_errors=True)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
