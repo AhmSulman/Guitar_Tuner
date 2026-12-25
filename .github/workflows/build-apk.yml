@@ -88,7 +88,9 @@ jobs:
             libncurses5 zlib1g-dev
 
       - name: Install buildozer and Cython
-        run: pip install --upgrade pip buildozer cython
+        run: |
+          pip install --upgrade pip buildozer==1.6.0 cython
+          python .github/scripts/patch-buildozer.py
 
       - name: Pre-accept Android SDK licenses
         run: |
@@ -224,7 +226,9 @@ jobs:
             libncurses5 zlib1g-dev
 
       - name: Install buildozer and Cython
-        run: pip install --upgrade pip buildozer cython
+        run: |
+          pip install --upgrade pip buildozer==1.6.0 cython
+          python .github/scripts/patch-buildozer.py
 
       - name: Pre-accept Android SDK licenses
         run: |
