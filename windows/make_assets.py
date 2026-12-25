@@ -25,7 +25,8 @@ def save(name, size):
 
 
 for base, px in (('Square44x44Logo', 44), ('Square150x150Logo', 150), ('StoreLogo', 50)):
-    for scale in (100, 125, 150, 200, 400):
+    # A 400% medium tile exceeds the Store's 200 KB image limit.
+    for scale in (100, 125, 150, 200) + ((400,) if px < 100 else ()):
         save(f'{base}.scale-{scale}.png', round(px * scale / 100))
 for px in (16, 24, 32, 48, 256):
     save(f'Square44x44Logo.targetsize-{px}.png', px)

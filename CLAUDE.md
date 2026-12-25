@@ -20,6 +20,7 @@ semi-circular gauge with animated needle, median-filtered pitch smoothing, strin
 | `pitch.py` | `detect_pitch()` — YIN + FFT autocorrelation; `freq_to_note()` |
 | `tunings.py` | `TUNINGS` dict (13 tunings), `find_closest_string()`, `note_to_freq()` |
 | `audio_input.py` | `AudioInput` factory — `_SounddeviceInput` (Windows) / `_AndroidAudioInput` (Android) |
+| `windows/` | Microsoft Store build: `build.ps1` → MSIX. Start with `windows/store/GUIDE.md` |
 | `settings.py` | Plain-JSON cache at `tuner_cache.json` — last tuning, locked string, launch count |
 | `test_tuner.py` | Regression tests — `python -m unittest test_tuner` (stdlib only, no pytest) |
 | `requirements.txt` | Desktop deps: `kivy==2.3.1`, `numpy`, `sounddevice` |
@@ -243,15 +244,26 @@ The contract now:
 
 ### Settings cache
 
-`settings.py` is a plain stdlib-`json` cache at `tuner_cache.json`, next to `main.py` —
-deliberately *not* a platform data dir, because nothing sensitive is stored. It holds the
-last tuning, the locked string, a launch counter and a last-opened stamp.
+`settings.py` is a plain stdlib-`json` cache, `tuner_cache.json`. On Windows it lives in
+`%LOCALAPPDATA%\GuitarTuner`, because a Microsoft Store install is read-only. On Android it
+sits next to `main.py`. It holds the last tuning, the locked string, a launch counter and a last-opened stamp.
 
 Every operation is total: missing file, corrupt JSON, a non-dict payload, a wrong-typed
 value, or an unwritable path all fall back to `DEFAULTS` rather than raising. `load()`
 coerces each value to the type of its default, so no caller has to guard against a
 hand-edited file. Treat it as a cache — p4a re-extracts the app directory on update, so it
 can legitimately vanish.
+
+### Microsoft Store package
+
+`powershell -ExecutionPolicy Bypass -File windows\build.ps1` runs the tests, then PyInstaller, then
+MakeAppx. The version comes from `buildozer.spec`; the Store identity comes from `windows/identity.json`.
+
+- **`SDL_OPENGL_ES_DRIVER=1` is load-bearing** (`windows/rthook.py`). With only
+  `KIVY_GL_BACKEND=angle_sdl2`, SDL uses the graphics driver's GLES mode instead of ANGLE, and every
+  colour renders washed out (0.07 grey shows as 0.30).
+- The default window height must fit 1080p at 150% scaling, or the title bar opens off-screen.
+- Defender may block a fresh build ("Access is denied") because the exe is new and unsigned.
 
 ### Tuning state has one owner
 

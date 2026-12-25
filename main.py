@@ -10,9 +10,9 @@ if IS_WINDOWS:
     # Must run before anything imports kivy.core.window.
     from kivy.config import Config
     Config.set('graphics', 'width', 420)
-    Config.set('graphics', 'height', 680)       # fits a 768-pixel-high laptop
+    Config.set('graphics', 'height', 600)       # fits 1080p at 150% scaling
     Config.set('graphics', 'minimum_width', 360)
-    Config.set('graphics', 'minimum_height', 560)
+    Config.set('graphics', 'minimum_height', 520)
     Config.set('input', 'mouse', 'mouse,multitouch_on_demand')  # no right-click dots
 
 from kivy.app import App
@@ -450,7 +450,7 @@ class RootLayout(StyledBox):
         # Status label
         ac = abs(cents)
         if ac < 3:
-            self.status_lbl.text  = 'In Tune ✓'
+            self.status_lbl.text  = 'In Tune'
             self.status_lbl.color = C_GREEN
         else:
             self.status_lbl.color = (0.93, 0.88, 0.10, 1) if ac < 15 else C_RED

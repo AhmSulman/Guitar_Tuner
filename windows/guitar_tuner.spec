@@ -31,7 +31,8 @@ a.datas = [d for d in a.datas
 
 exe = EXE(PYZ(a.pure), a.scripts, exclude_binaries=True, name='GuitarTuner',
           console=False, upx=False, icon=os.path.join(OUT, 'app.ico'),
-          version=os.path.join(OUT, 'version_info.txt'))
+          version=os.path.join(OUT, 'version_info.txt'),
+          manifest=os.path.join(SPECPATH, 'GuitarTuner.exe.manifest'))
 COLLECT(exe, a.binaries, a.datas,
         *[Tree(p) for p in sdl2.dep_bins + angle.dep_bins],
         upx=False, name='GuitarTuner')

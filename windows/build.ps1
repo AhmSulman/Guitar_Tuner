@@ -33,6 +33,9 @@ $version = $match.Matches[0].Groups[1].Value + '.0'
 $id = Get-Content (Join-Path $here 'identity.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 
 New-Item -ItemType Directory -Force $out | Out-Null
+foreach ($dir in 'Assets', 'pri') {       # generated; stale tiles must not be packed
+    if (Test-Path (Join-Path $out $dir)) { Remove-Item (Join-Path $out $dir) -Recurse -Force }
+}
 Push-Location $root
 try {
     # Tests run alongside the build; nothing is packed unless they pass.
