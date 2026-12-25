@@ -1,0 +1,29 @@
+Privacy Policy: Guitar Tuner - 13 Tunings (Windows)
+Effective 25 December 2026
+
+Summary
+Guitar Tuner collects no data. It has no accounts, no analytics and no advertising. Nothing you play is recorded or sent anywhere.
+
+The microphone
+The app uses your microphone to hear the note you play and show whether it is in tune. Sound is held in memory for a few seconds at most, only to work out the pitch, and is then discarded. It is never saved to a file and never transmitted. There is no speech recognition and no listening in the background: the microphone is used only while the app is open. You can turn off microphone access at any time in Windows Settings > Privacy & security > Microphone.
+
+No network use
+The app contains no code that sends or receives data over the internet. It has no server.
+
+What is stored on your PC
+The app keeps one small settings file, tuner_cache.json, in its own app data folder. It holds your last tuning, the string you locked, how many times the app has been opened, and when it was last opened. It never leaves your PC, and uninstalling the app removes it.
+
+Third parties
+The app includes no advertising, analytics, crash-reporting or tracking software, and shares nothing with anyone. The Microsoft Store itself is run by Microsoft under Microsoft's own privacy statement.
+
+Children
+The app is for a general audience and collects no data from anyone, including children.
+
+Your rights
+We hold no personal data about you, so there is nothing for us to access, correct, export or delete.
+
+Changes
+If a future version collects any data, this policy will be updated before that version is released.
+
+Contact
+Ask questions at https://github.com/AhmSulman/Guitar_Tuner/issues. The source code is public at https://github.com/AhmSulman/Guitar_Tuner.

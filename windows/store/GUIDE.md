@@ -29,14 +29,15 @@ You do the steps marked **You**. Nothing is submitted until you press the final 
 4. The file to upload is `windows\out\GuitarTuner_1.0.5.0_x64.msix`. The build must finish **without**
    the placeholder warning. Never upload the file with `LOCAL-TEST` in its name.
 
-## 4. Publish the privacy wording (after Google's review clears)
-Apply `windows/store/privacy-windows.md` to `docs/privacy-policy.html` on `main`.
+## 4. Privacy policy
+Partner Center accepts pasted text, so the Windows app has its own policy:
+`windows/store/privacy-policy-text.txt`. The Google Play policy page is not used and need not change first.
 
 ## 5. Fill in the submission (You)
 | Page | What to enter |
 |---|---|
 | Pricing and availability | All markets, **Free** |
-| Properties | Category **Music**. Personal information: **Yes** (the microphone counts), then the privacy policy URL used on Google Play. Support contact: the address in the privacy policy |
+| Properties | Category **Music**. Secondary **Utilities + tools**. Personal information: **Yes** (the microphone counts), then paste the policy text. Turn **off** OneDrive backup, or the policy is untrue. Microphone: minimum hardware |
 | Age ratings | Answer the questionnaire: no violence, no user content, no purchases, no data sharing |
 | Packages | Upload the `.msix`. Leave only **Windows 10/11 Desktop** ticked |
 | Store listing | Copy from `windows/store/listing.md` |
