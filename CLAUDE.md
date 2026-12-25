@@ -233,6 +233,8 @@ The contract now:
 - `find_closest_string()` returns `string_idx = -1` when the pitch is more than
   `MAX_STRING_CENTS` (150) from every string of the tuning. Callers must render that as
   "not near any string" — never draw a needle against a string the player isn't near.
+  `main.py` sets `gauge.near_string` for this; until 1.0.5 the gauge got cents = 0 instead and
+  showed a green IN TUNE.
 - When a string *is* resolved, the displayed note comes from
   `get_string_notes(tuning)[str_idx]`, not from `freq_to_note`.
 - `freq_to_note` is only for the chromatic readout in `LiveFrequencyBar`, and takes

@@ -67,6 +67,13 @@ def tuning_prefers_flats(tuning: str) -> bool:
     return any('b' in n[:-1] for n in get_string_notes(tuning))
 
 
+def gauge_verdict(cents: float, near_string: bool) -> str:
+    """Text under the note on the gauge. Empty when there is no string to judge by."""
+    if not near_string:
+        return ''
+    return 'IN TUNE' if abs(cents) < 3 else f'{cents:+.1f}¢'
+
+
 def find_closest_string(freq: float, tuning: str) -> tuple[int, float, float]:
     """Return (string_idx 0-5, target_hz, signed_cents).
 
