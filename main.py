@@ -439,7 +439,7 @@ class RootLayout(StyledBox):
         # Status label
         ac = abs(cents)
         if ac < 3:
-            self.status_lbl.text  = 'In Tune ✓'
+            self.status_lbl.text  = 'In Tune'
             self.status_lbl.color = C_GREEN
         else:
             self.status_lbl.color = (0.93, 0.88, 0.10, 1) if ac < 15 else C_RED
